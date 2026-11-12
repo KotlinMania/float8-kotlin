@@ -10,7 +10,12 @@ detekt = "2.0.0-alpha.6"
 ktlint = "14.2.0"
 ktlintEngine = "1.8.0"
 kotlinxBenchmark = "0.5.0"
-half = "3.0.0"
+half = "0.1.1"
+numTraits = "0.2.15"
+rand = "0.2.0"
+randDistr = "0.1.1"
+serdeCore = "0.1.12"
+serdeKotlin = "0.1.12"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -23,6 +28,11 @@ kotlinx-benchmark = { id = "org.jetbrains.kotlinx.benchmark", version.ref = "kot
 kotlin-allopen = { id = "org.jetbrains.kotlin.plugin.allopen", version.ref = "kotlin" }
 
 [libraries]
+num-traits-kotlin = { module = "io.github.kotlinmania:num-traits-kotlin", version.ref = "numTraits" }
+rand-kotlin = { module = "io.github.kotlinmania:rand-kotlin", version.ref = "rand" }
+rand-distr-kotlin = { module = "io.github.kotlinmania:rand-distr-kotlin", version.ref = "randDistr" }
+serde-core = { module = "io.github.kotlinmania:serde-core", version.ref = "serdeCore" }
+serde-kotlin = { module = "io.github.kotlinmania:serde-kotlin", version.ref = "serdeKotlin" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
@@ -38,4 +48,9 @@ float8-commonMain = [
   "kotlinx-datetime",
   "collections-immutable",
   "half-kotlin",
+  "num-traits-kotlin",
+  "rand-kotlin",
+  "rand-distr-kotlin",
+  "serde-core",
+  "serde-kotlin",
 ]
