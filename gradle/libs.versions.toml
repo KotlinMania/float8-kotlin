@@ -17,7 +17,6 @@ half = "3.0.0"
 numTraits = "0.1.0"
 rand = "0.2.1"
 randDistr = "0.1.0"
-serdeCore = "0.1.11"
 serdeKotlin = "0.1.12"
 
 [plugins]
@@ -45,7 +44,6 @@ half-kotlin = { module = "io.github.kotlinmania:half-kotlin", version.ref = "hal
 num-traits-kotlin = { module = "io.github.kotlinmania:num-traits-kotlin", version.ref = "numTraits" }
 rand-kotlin = { module = "io.github.kotlinmania:rand-kotlin", version.ref = "rand" }
 rand-distr-kotlin = { module = "io.github.kotlinmania:rand-distr-kotlin", version.ref = "randDistr" }
-serde-core = { module = "io.github.kotlinmania:serde-core", version.ref = "serdeCore" }
 serde-kotlin = { module = "io.github.kotlinmania:serde-kotlin", version.ref = "serdeKotlin" }
 
 [bundles]
@@ -59,6 +57,5 @@ float8-commonMainApi = [
   "rand-distr-kotlin",
   "rand-kotlin",
   "rust-lang-kotlin",
-  "serde-core",
   "serde-kotlin",
 ]
