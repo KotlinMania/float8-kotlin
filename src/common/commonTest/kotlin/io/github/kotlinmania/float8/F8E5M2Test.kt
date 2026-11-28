@@ -31,8 +31,8 @@ import kotlin.test.assertTrue
 
 private const val F32_MANTISSA_DIGITS: UInt = 24u
 private const val F32_DIGITS: UInt = 6u
-private const val F32_EPSILON: Float = 1.1920929e-7f
-private const val F32_MIN_POSITIVE: Float = 1.1754944e-38f
+private val F32_EPSILON: Float = Float.fromBits(0x3400_0000)
+private val F32_MIN_POSITIVE: Float = Float.fromBits(0x0080_0000)
 private const val F32_MIN_EXP: Int = -125
 private const val F32_MIN_10_EXP: Int = -37
 private const val F32_MAX_10_EXP: Int = 38
