@@ -32,6 +32,8 @@ import kotlin.test.assertTrue
 private const val F32_MANTISSA_DIGITS: UInt = 24u
 private const val F32_DIGITS: UInt = 6u
 private val F32_EPSILON: Float = Float.fromBits(0x3400_0000)
+private val F32_MAX: Float = Float.fromBits(0x7F7F_FFFF)
+private val F32_MIN: Float = Float.fromBits(0xFF7F_FFFFu.toInt())
 private val F32_MIN_POSITIVE: Float = Float.fromBits(0x0080_0000)
 private const val F32_MIN_EXP: Int = -125
 private const val F32_MIN_10_EXP: Int = -37
@@ -91,8 +93,8 @@ class F8E5M2Test {
         val max32 = Float.fromBits(Float.POSITIVE_INFINITY.toRawBits() - 1)
         val min32 = Float.fromBits(Float.NEGATIVE_INFINITY.toRawBits() - 1)
         val minPos32 = 2.0f.pow(F32_MIN_EXP - 1)
-        assertEquals(Float.MAX_VALUE, max32)
-        assertEquals(-Float.MAX_VALUE, min32)
+        assertEquals(F32_MAX, max32)
+        assertEquals(F32_MIN, min32)
         assertEquals(F32_MIN_POSITIVE, minPos32)
 
         val tenToMin = 10.0f.pow(F8E5M2.MIN_10_EXP)
@@ -105,8 +107,8 @@ class F8E5M2Test {
         assertTrue(tenToMin32 / 10.0 < F32_MIN_POSITIVE.toDouble())
         assertTrue(tenToMin32 > F32_MIN_POSITIVE.toDouble())
         val tenToMax32 = 10.0.pow(F32_MAX_10_EXP)
-        assertTrue(tenToMax32 < Float.MAX_VALUE.toDouble())
-        assertTrue(tenToMax32 * 10.0 > Float.MAX_VALUE.toDouble())
+        assertTrue(tenToMax32 < F32_MAX.toDouble())
+        assertTrue(tenToMax32 * 10.0 > F32_MAX.toDouble())
     }
 
     @Test
