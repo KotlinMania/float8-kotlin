@@ -8,7 +8,6 @@ import io.github.kotlinmania.rand.distr.Distribution
 import io.github.kotlinmania.rand.distr.Open01
 import io.github.kotlinmania.rand.distr.OpenClosed01
 import io.github.kotlinmania.rand.distr.SampleBorrow
-import io.github.kotlinmania.rand.distr.SampleBorrowImpl
 import io.github.kotlinmania.rand.distr.SampleUniform
 import io.github.kotlinmania.rand.distr.StandardUniform
 import io.github.kotlinmania.rand.distr.Uniform
@@ -106,35 +105,43 @@ public fun Rng.sampleF8E5M2(distr: OpenClosed01): F8E5M2 = distr.sampleF8E5M2(th
 /**
  * Uniform distribution sampler for [F8E5M2] backed by [UniformFloat].
  */
-public data class Float16Sampler(
-    public val inner: UniformFloat<Float>,
+public class Float16Sampler internal constructor(
+    private val inner: UniformFloat<Float>,
 ) : UniformSampler<F8E5M2> {
     override fun sample(rng: Rng): F8E5M2 = F8E5M2.fromF32(inner.sample(rng))
 
-    public companion object {
-        public fun <B1 : SampleBorrow<F8E5M2>, B2 : SampleBorrow<F8E5M2>> new(
-            low: B1,
-            high: B2,
-        ): io.github.kotlinmania.rand.distr.Result<Float16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            UniformFloat.new(low.borrow().toF32(), high.borrow().toF32()).map(::Float16Sampler)
+    public fun clone(): Float16Sampler = Float16Sampler(inner)
 
+    override fun equals(other: Any?): Boolean = other is Float16Sampler && inner == other.inner
+
+    override fun hashCode(): Int = inner.hashCode()
+
+    override fun toString(): String = "Float16Sampler($inner)"
+
+    public companion object {
         public fun new(
             low: F8E5M2,
             high: F8E5M2,
         ): io.github.kotlinmania.rand.distr.Result<Float16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            new(SampleBorrowImpl(low), SampleBorrowImpl(high))
+            UniformFloat.new(low.toF32(), high.toF32()).map(::Float16Sampler)
 
-        public fun <B1 : SampleBorrow<F8E5M2>, B2 : SampleBorrow<F8E5M2>> newInclusive(
+        public inline fun <reified B1 : SampleBorrow<F8E5M2>, reified B2 : SampleBorrow<F8E5M2>> new(
             low: B1,
             high: B2,
         ): io.github.kotlinmania.rand.distr.Result<Float16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            UniformFloat.newInclusive(low.borrow().toF32(), high.borrow().toF32()).map(::Float16Sampler)
+            new(low.borrow(), high.borrow())
 
         public fun newInclusive(
             low: F8E5M2,
             high: F8E5M2,
         ): io.github.kotlinmania.rand.distr.Result<Float16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            newInclusive(SampleBorrowImpl(low), SampleBorrowImpl(high))
+            UniformFloat.newInclusive(low.toF32(), high.toF32()).map(::Float16Sampler)
+
+        public inline fun <reified B1 : SampleBorrow<F8E5M2>, reified B2 : SampleBorrow<F8E5M2>> newInclusive(
+            low: B1,
+            high: B2,
+        ): io.github.kotlinmania.rand.distr.Result<Float16Sampler, io.github.kotlinmania.rand.distr.Error> =
+            newInclusive(low.borrow(), high.borrow())
     }
 }
 
@@ -147,35 +154,43 @@ public class F8E5M2SampleUniform(
 /**
  * Uniform distribution sampler for [F8E4M3] backed by [UniformFloat].
  */
-public data class BFloat16Sampler(
-    public val inner: UniformFloat<Float>,
+public class BFloat16Sampler internal constructor(
+    private val inner: UniformFloat<Float>,
 ) : UniformSampler<F8E4M3> {
     override fun sample(rng: Rng): F8E4M3 = F8E4M3.fromF32(inner.sample(rng))
 
-    public companion object {
-        public fun <B1 : SampleBorrow<F8E4M3>, B2 : SampleBorrow<F8E4M3>> new(
-            low: B1,
-            high: B2,
-        ): io.github.kotlinmania.rand.distr.Result<BFloat16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            UniformFloat.new(low.borrow().toF32(), high.borrow().toF32()).map(::BFloat16Sampler)
+    public fun clone(): BFloat16Sampler = BFloat16Sampler(inner)
 
+    override fun equals(other: Any?): Boolean = other is BFloat16Sampler && inner == other.inner
+
+    override fun hashCode(): Int = inner.hashCode()
+
+    override fun toString(): String = "BFloat16Sampler($inner)"
+
+    public companion object {
         public fun new(
             low: F8E4M3,
             high: F8E4M3,
         ): io.github.kotlinmania.rand.distr.Result<BFloat16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            new(SampleBorrowImpl(low), SampleBorrowImpl(high))
+            UniformFloat.new(low.toF32(), high.toF32()).map(::BFloat16Sampler)
 
-        public fun <B1 : SampleBorrow<F8E4M3>, B2 : SampleBorrow<F8E4M3>> newInclusive(
+        public inline fun <reified B1 : SampleBorrow<F8E4M3>, reified B2 : SampleBorrow<F8E4M3>> new(
             low: B1,
             high: B2,
         ): io.github.kotlinmania.rand.distr.Result<BFloat16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            UniformFloat.newInclusive(low.borrow().toF32(), high.borrow().toF32()).map(::BFloat16Sampler)
+            new(low.borrow(), high.borrow())
 
         public fun newInclusive(
             low: F8E4M3,
             high: F8E4M3,
         ): io.github.kotlinmania.rand.distr.Result<BFloat16Sampler, io.github.kotlinmania.rand.distr.Error> =
-            newInclusive(SampleBorrowImpl(low), SampleBorrowImpl(high))
+            UniformFloat.newInclusive(low.toF32(), high.toF32()).map(::BFloat16Sampler)
+
+        public inline fun <reified B1 : SampleBorrow<F8E4M3>, reified B2 : SampleBorrow<F8E4M3>> newInclusive(
+            low: B1,
+            high: B2,
+        ): io.github.kotlinmania.rand.distr.Result<BFloat16Sampler, io.github.kotlinmania.rand.distr.Error> =
+            newInclusive(low.borrow(), high.borrow())
     }
 }
 
