@@ -6,7 +6,7 @@
     "lang": "rust"
   },
   "target": {
-    "path": "src/commonMain/kotlin/io/github/kotlinmania/float8",
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/float8",
     "lang": "kotlin"
   },
   "checks": {
